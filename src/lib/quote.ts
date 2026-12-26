@@ -23,21 +23,21 @@ export interface MoveSize {
 }
 
 export const MOVE_SIZES: MoveSize[] = [
-  { id: "zimmer", label: "Studio oder WG-Zimmer", volume: 10, crew: 2, hours: 2.5, fill: 2, base: 530, perFloor: 84, noParking: 72, heavy: 197 },
-  { id: "klein", label: "1 bis 2 Zimmer", volume: 30, crew: 2, hours: 3.5, fill: 4, base: 559, perFloor: 84, noParking: 72, heavy: 197 },
-  { id: "mittel", label: "3 bis 4 Zimmer", volume: 50, crew: 3, hours: 5, fill: 6, base: 724, perFloor: 96, noParking: 78, heavy: 221 },
-  { id: "gross", label: "5 Zimmer", volume: 70, crew: 3, hours: 6.5, fill: 7, base: 832, perFloor: 96, noParking: 78, heavy: 221 },
-  { id: "haus", label: "6 Zimmer oder Haus", volume: 90, crew: 4, hours: 8, fill: 8, base: 1129, perFloor: 108, noParking: 84, heavy: 244 },
+  { id: "zimmer", label: "Studio oder WG-Zimmer", volume: 10, crew: 2, hours: 2.5, fill: 2, base: 578, perFloor: 100, noParking: 80, heavy: 229 },
+  { id: "klein", label: "1 bis 2 Zimmer", volume: 30, crew: 2, hours: 3.5, fill: 4, base: 645, perFloor: 100, noParking: 80, heavy: 229 },
+  { id: "mittel", label: "3 bis 4 Zimmer", volume: 50, crew: 3, hours: 5, fill: 6, base: 962, perFloor: 119, noParking: 90, heavy: 268 },
+  { id: "gross", label: "5 Zimmer", volume: 70, crew: 3, hours: 6.5, fill: 7, base: 1141, perFloor: 119, noParking: 90, heavy: 268 },
+  { id: "haus", label: "6 Zimmer oder Haus", volume: 90, crew: 4, hours: 8, fill: 8, base: 1637, perFloor: 139, noParking: 100, heavy: 308 },
 ];
 
 const MOVE_PER_KM = 2.09;
-const MOVE_DISPOSAL_PER_M3 = 178;
+const MOVE_DISPOSAL_PER_M3 = 112;
 export const MOVE_MAX_KM = 100;
 
 const JUNK = {
   base: 261,
   perKm: 1,
-  perM3: 159,
+  perM3: 80,
   perFloor: 60,
   noParking: 60,
   electronics: 119,
