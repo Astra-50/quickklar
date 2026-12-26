@@ -6,7 +6,7 @@ import { OPEN_CONSENT } from "./ConsentBanner";
 const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export const Footer = () => (
-  <footer className="bg-brand-navy pb-24 pt-14 text-white lg:pb-10">
+  <footer className="bg-brand-navy pb-10 pt-14 text-white">
     <div className="qk-wrap">
       <div className="grid gap-10 md:grid-cols-3">
         <div>

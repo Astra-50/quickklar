@@ -198,16 +198,221 @@ All colors MUST be HSL.
   .qk-range {
     @apply h-11 w-full cursor-pointer accent-brand-navy;
   }
+}
 
-  .qk-cargo {
-    transform-box: fill-box;
-    transition: opacity 0.2s ease-out, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
-  }
+/* Bewegung. Eine Kurve für alles, was fährt, damit Wagen, Ladung und Kamera zusammenbleiben. */
+.qk-scene .qk-drive,
+.qk-item-x {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s;
+}
 
-  .qk-cargo[data-loaded="false"] {
-    opacity: 0;
-    transform: translateX(-60px);
+/* Beim Umladen erst kurz hoch, dann ins Ziel: ergibt zusammen mit x einen Wurfbogen. */
+.qk-item-y {
+  transition: transform 1s cubic-bezier(0.4, -0.55, 0.6, 1);
+}
+
+.qk-item-x[data-hidden="true"] {
+  opacity: 0;
+}
+
+.qk-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: qk-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.qk-floor {
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s;
+}
+
+.qk-floor[data-built="false"] {
+  opacity: 0;
+  transform: translateY(-60px);
+}
+
+.qk-roof,
+.qk-flat {
+  transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.qk-door {
+  transition: transform 0.45s ease-in-out;
+}
+
+.qk-appear {
+  animation: qk-drop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.qk-leg {
+  transform-origin: 0 -18px;
+}
+
+.qk-walk .qk-leg {
+  animation: qk-leg 0.36s ease-in-out infinite alternate;
+}
+
+.qk-walk .qk-leg-b {
+  animation-delay: -0.36s;
+}
+
+.qk-spin {
+  animation: qk-spin 0.5s linear infinite;
+}
+
+.qk-heave {
+  animation: qk-heave 1.4s ease-in-out infinite;
+}
+
+.qk-speed {
+  animation: qk-speed 0.7s ease-in-out infinite;
+}
+
+.qk-stamp {
+  animation: qk-stamp 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+.qk-check {
+  stroke-dasharray: 1;
+  animation: qk-check 0.5s 0.35s ease-out backwards;
+}
+
+/* Der eine Auftritt beim Laden: der Wagen fährt vor. */
+.qk-arrive {
+  animation: qk-arrive 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.qk-step {
+  animation: qk-step 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.qk-step[data-back="true"] {
+  --qk-from: -28px;
+}
+
+.qk-tick {
+  animation: qk-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.qk-switch {
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 0.25rem;
+  background: hsl(var(--brand-navy));
+  transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.qk-switch[data-right="true"] {
+  transform: translateX(100%);
+}
+
+.qk-marker {
+  transform: translateX(var(--at));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.qk-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.qk-digit > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.qk-digit > span > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.qk-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0, 0, 1), visibility 0.3s;
+}
+
+.qk-answer > div {
+  overflow: hidden;
+}
+
+.qk-answer[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+html {
+  scroll-padding-top: 4rem;
+}
+
+.qk-stage {
+  height: clamp(240px, 36svh, 340px);
+}
+
+@media (min-width: 1024px) {
+  .qk-stage {
+    height: clamp(290px, calc(100svh - 468px), 560px);
   }
+}
+
+/* Auf sehr flachen Fenstern nicht festkleben, sonst bleibt kein Platz für die Fragen. */
+@media (max-height: 560px) {
+  .qk-stage {
+    position: static;
+  }
+}
+
+.qk-wipe {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-y;
+}
+
+.qk-wipe:focus-visible {
+  opacity: 0.15;
+}
+
+@keyframes qk-pop {
+  from { scale: 0; }
+}
+@keyframes qk-drop {
+  from { opacity: 0; translate: 0 -48px; }
+}
+@keyframes qk-leg {
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-24deg); }
+}
+@keyframes qk-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes qk-heave {
+  50% { transform: translateY(-9px); }
+}
+@keyframes qk-speed {
+  50% { opacity: 0.2; translate: -18px 0; }
+}
+@keyframes qk-stamp {
+  from { opacity: 0; scale: 2.2; }
+}
+@keyframes qk-check {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes qk-arrive {
+  from { translate: -1500px 0; }
+}
+@keyframes qk-step {
+  from { opacity: 0; translate: var(--qk-from, 28px) 0; }
+}
+
+/* Angehalten oder "weniger Bewegung": alles steht sofort am Ziel. */
+.qk-scene[data-still="true"],
+.qk-scene[data-still="true"] * {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,7 +420,10 @@ All colors MUST be HSL.
     scroll-behavior: auto;
   }
 
-  .qk-cargo {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

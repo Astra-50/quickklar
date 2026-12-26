@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Check as CheckIcon, X } from "lucide-react";
 import { euro, GROUND, JunkInput, MoveInput, quoteJunk, quoteMove } from "@/lib/quote";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 
 const move = (input: Partial<MoveInput>) =>
   quoteMove({ sizeId: "klein", km: 10, from: GROUND, to: GROUND, heavy: false, weekend: false, disposalM3: 0, ...input }).standard;
@@ -30,12 +32,6 @@ const SERVICES = [
 
 const INCLUDED = ["Träger und Transporter", "Be- und Entladen", "Alle Kilometer und Sprit", "Bei Entrümpelung: Entsorgung"];
 const EXTRA = ["Kartons und Einpacken", "Halteverbotszone", "Reinigung und Renovierung", "Farben, Chemikalien und andere Gefahrstoffe"];
-
-const STEPS = [
-  { title: "Preis ausrechnen", text: "Sie geben im Rechner an, was mitmuss. Der Preis steht sofort da." },
-  { title: "Festpreis bekommen", text: "Sie schicken Fotos oder wir schauen kurz vorbei. Danach steht der Festpreis, bevor es losgeht." },
-  { title: "Fertig", text: "Wir kommen zum vereinbarten Termin und erledigen den Rest." },
-];
 
 const FAQ = [
   { q: "Ist der Preis aus dem Rechner verbindlich?", a: "Er gilt für genau die Angaben, die Sie machen. Verbindlich wird er, sobald wir Fotos gesehen oder kurz vor Ort geschaut haben. Dann bekommen Sie den Festpreis, bevor Sie zusagen." },
@@ -106,22 +102,6 @@ export const PriceContents = () => (
   </section>
 );
 
-export const Steps = () => (
-  <section id="ablauf" className="py-16 lg:py-24">
-    <div className="qk-wrap">
-      <h2 className="qk-h2">Einfach. Schnell. Fertig.</h2>
-      <ol className="mt-10 grid gap-10 md:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="border-t-4 border-brand-navy pt-5">
-            <h3 className="qk-display text-xl">{i + 1}. {s.title}</h3>
-            <p className="mt-2 max-w-prose">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-);
-
 export const Audiences = () => (
   <section className="bg-brand-navy text-white">
     <div className="qk-wrap grid lg:grid-cols-2">
@@ -155,25 +135,40 @@ export const Audiences = () => (
   </section>
 );
 
-export const Questions = () => (
-  <section id="fragen" className="py-16 lg:py-24">
-    <div className="qk-wrap grid gap-10 lg:grid-cols-12">
-      <div className="lg:col-span-4">
-        <h2 className="qk-h2">Häufige Fragen</h2>
-        <p className="mt-4 text-brand-steel">Etwas anderes? Rufen Sie an:</p>
-        <a href={PHONE_HREF} className="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">{PHONE_DISPLAY}</a>
+export const Questions = () => {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section id="fragen" className="py-16 lg:py-24">
+      <div className="qk-wrap grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="qk-h2">Häufige Fragen</h2>
+          <p className="mt-4 text-brand-steel">Etwas anderes? Rufen Sie an:</p>
+          <a href={PHONE_HREF} className="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">{PHONE_DISPLAY}</a>
+        </div>
+        <div className="border-b border-brand-line lg:col-span-8">
+          {FAQ.map(({ q, a }, i) => (
+            <div key={q} className="border-t border-brand-line">
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={open === i}
+                  aria-controls={`faq-${i}`}
+                  onClick={() => setOpen(open === i ? null : i)}
+                  className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-lg font-semibold"
+                >
+                  {q}
+                  <span aria-hidden="true" className={cn("text-2xl leading-none transition-transform duration-300", open === i && "rotate-45")}>+</span>
+                </button>
+              </h3>
+              <div id={`faq-${i}`} className="qk-answer" data-open={open === i}>
+                <div>
+                  <p className="max-w-prose pb-5">{a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="border-b border-brand-line lg:col-span-8">
-        {FAQ.map(({ q, a }) => (
-          <details key={q} className="group border-t border-brand-line">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-              {q}
-              <span aria-hidden="true" className="text-2xl leading-none transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <p className="max-w-prose pb-5">{a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
