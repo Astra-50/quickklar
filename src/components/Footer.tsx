@@ -1,164 +1,38 @@
-import { Button } from "@/components/ui/button";
-import { MessageCircle, Phone, Mail, MapPin, Clock, Star } from "lucide-react";
-const faqs = [{
-  question: "Wie schnell können Sie kommen?",
-  answer: "Meist noch am gleichen Tag! Rufen Sie uns einfach an oder schreiben Sie uns per WhatsApp."
-}, {
-  question: "Was kostet eine Entrümpelung?",
-  answer: "Die Kosten hängen von Umfang und Art der Gegenstände ab. Wir erstellen immer ein kostenloses Angebot vor Ort."
-}, {
-  question: "Entsorgen Sie auch Elektrogeräte?",
-  answer: "Ja, wir entsorgen alle Arten von Elektrogeräten fachgerecht und umweltfreundlich."
-}, {
-  question: "Sind Sie auch am Wochenende verfügbar?",
-  answer: "Ja, wir arbeiten auch samstags und bei Eilaufträgen auch sonntags. Sprechen Sie uns an!"
-}];
-export const Footer = () => {
-  return <footer className="bg-brand-black text-white">
-      {/* FAQ Section */}
-      <div className="bg-gradient-subtle py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-black mb-4">
-              Häufige <span className="text-brand-red">Fragen</span>
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {faqs.map((faq, index) => <div key={index} className="bg-white p-6 rounded-lg shadow-card">
-                <h3 className="font-semibold text-brand-black mb-3">
-                  {faq.question}
-                </h3>
-                <p className="text-muted-foreground">
-                  {faq.answer}
-                </p>
-              </div>)}
-          </div>
+import { Link } from "react-router-dom";
+import logo from "@/assets/brand/quickklar-horizontal-on-navy.svg";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/contact";
+import { OPEN_CONSENT } from "./ConsentBanner";
+
+const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
+
+export const Footer = () => (
+  <footer className="bg-brand-navy pb-24 pt-14 text-white lg:pb-10">
+    <div className="qk-wrap">
+      <div className="grid gap-10 md:grid-cols-3">
+        <div>
+          <img src={logo} alt="QuickKlar" width={605} height={100} loading="lazy" className="h-8 w-auto" />
+          <p className="mt-4 max-w-xs text-white/85">Umzug und Entrümpelung in Dortmund und Umgebung.</p>
+        </div>
+        <div>
+          <h2 className="font-bold">Kontakt</h2>
+          <ul className="mt-2">
+            <li><a href={PHONE_HREF} className={link}>{PHONE_DISPLAY}</a></li>
+            <li><a href={whatsappUrl("Hallo QuickKlar, ")} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp</a></li>
+            <li><a href={`mailto:${EMAIL}`} className={link}>{EMAIL}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-bold">Erreichbar</h2>
+          <p className="mt-4 text-white/85">Montag bis Freitag, 7 bis 19 Uhr<br />Samstag, 8 bis 16 Uhr<br />Express auch sonntags</p>
         </div>
       </div>
-
-      {/* Main Footer */}
-      <div className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Company Info */}
-            <div>
-              <h3 className="text-2xl font-bold mb-4">
-                <span className="text-brand-red">QuickKlar</span> Easy Move & Clean
-              </h3>
-              <p className="text-gray-300 mb-6 leading-relaxed">Ihr zuverlässiger Partner für Entrümpelung und Umzüge in NRW. Schnell, professionell und zu fairen Preisen.</p>
-              
-              <div className="flex gap-4 mb-6">
-                <Button variant="whatsapp" size="sm" onClick={() => window.open("https://wa.me/4917680774054", "_blank")}>
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp
-                </Button>
-                <Button variant="outline" size="sm" className="border-white text-white hover:bg-white hover:text-brand-black" onClick={() => window.open("tel:+4917680774054", "_self")}>
-                  <Phone className="w-4 h-4" />
-                  Anrufen
-                </Button>
-              </div>
-
-              <div className="flex items-center gap-2 text-yellow-400 mb-2">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
-                <span className="text-white ml-2">4.9/5 (200+ Bewertungen)</span>
-              </div>
-            </div>
-
-            {/* Contact Info */}
-            <div>
-              <h4 className="text-xl font-semibold mb-6">Kontakt</h4>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-brand-red mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Servicegebiet</p>
-                    <p className="text-gray-300">NRW und Umkreis </p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-brand-red mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Telefon</p>
-                    <p className="text-gray-300">+49 176 80774054</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="w-5 h-5 text-brand-red mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">WhatsApp</p>
-                    <p className="text-gray-300">Sofort-Kontakt für schnelle Anfragen</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-brand-red mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">E-Mail</p>
-                    <p className="text-gray-300">kontakt@quickklar.de</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Business Hours */}
-            <div>
-              <h4 className="text-xl font-semibold mb-6">Öffnungszeiten</h4>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-brand-red" />
-                  <div>
-                    <p className="font-medium">Montag - Freitag</p>
-                    <p className="text-gray-300">7:00 - 19:00 Uhr</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-brand-red" />
-                  <div>
-                    <p className="font-medium">Samstag</p>
-                    <p className="text-gray-300">8:00 - 16:00 Uhr</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-brand-red" />
-                  <div>
-                    <p className="font-medium">Notfälle & Express</p>
-                    <p className="text-gray-300">Auch sonntags verfügbar</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 p-4 bg-brand-red/10 rounded-lg border border-brand-red/20">
-                <p className="text-sm font-medium text-brand-red mb-1">
-                  Speziell für Studenten & Expats:
-                </p>
-                <p className="text-sm text-gray-300">
-                  Flexible Terminvereinbarung auch außerhalb der Geschäftszeiten möglich!
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 border-t border-white/25 pt-4 text-sm">
+        <span className="mr-auto">© {new Date().getFullYear()} QuickKlar</span>
+        <Link to="/impressum" className={link}>Impressum</Link>
+        <Link to="/datenschutz" className={link}>Datenschutz</Link>
+        <Link to="/agb" className={link}>AGB</Link>
+        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))} className={link}>Cookies</button>
       </div>
-
-      {/* Copyright */}
-      <div className="border-t border-gray-800 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              © 2025 QuickKlar Easy Move & Clean. Alle Rechte vorbehalten.
-            </p>
-            <div className="flex gap-6 text-sm text-gray-400">
-              <a href="/impressum" className="hover:text-white transition-colors">Impressum</a>
-              <a href="/datenschutz" className="hover:text-white transition-colors">Datenschutz</a>
-              <a href="/agb" className="hover:text-white transition-colors">AGB</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>;
-};
+    </div>
+  </footer>
+);

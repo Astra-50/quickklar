@@ -63,23 +63,17 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				brand: {
-					red: 'hsl(var(--brand-red))',
-					'red-dark': 'hsl(var(--brand-red-dark))',
-					black: 'hsl(var(--brand-black))',
-					white: 'hsl(var(--brand-white))'
+					navy: 'hsl(var(--brand-navy))',
+					orange: 'hsl(var(--brand-orange))',
+					fog: 'hsl(var(--brand-fog))',
+					steel: 'hsl(var(--brand-steel))',
+					line: 'hsl(var(--brand-line))',
+					green: 'hsl(var(--brand-green))'
 				}
 			},
-			backgroundImage: {
-				'gradient-hero': 'var(--gradient-hero)',
-				'gradient-subtle': 'var(--gradient-subtle)'
-			},
-			boxShadow: {
-				'elegant': 'var(--shadow-elegant)',
-				'card': 'var(--shadow-card)'
-			},
 			fontFamily: {
-				'sans': ['Inter', 'system-ui', 'sans-serif'],
-				'display': ['Inter', 'system-ui', 'sans-serif']
+				'sans': ['Archivo', 'system-ui', 'sans-serif'],
+				'display': ['Archivo', 'system-ui', 'sans-serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("./assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,71 +16,43 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    /* QuickKlar Markenfarben. Orange ist nur für Aktionen da. */
+    --brand-navy: 213 73% 16%;
+    --brand-orange: 16 100% 56%;
+    --brand-fog: 210 21% 95%;
+    --brand-steel: 216 19% 41%;
+    --brand-line: 214 20% 86%;
+    --brand-green: 150 59% 30%;
+
     --background: 0 0% 100%;
-    --foreground: 0 0% 10%;
-
+    --foreground: var(--brand-navy);
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-
+    --card-foreground: var(--brand-navy);
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: var(--brand-navy);
+    --primary: var(--brand-orange);
+    --primary-foreground: var(--brand-navy);
+    --secondary: var(--brand-fog);
+    --secondary-foreground: var(--brand-navy);
+    --muted: var(--brand-fog);
+    --muted-foreground: var(--brand-steel);
+    --accent: var(--brand-fog);
+    --accent-foreground: var(--brand-navy);
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--brand-line);
+    --input: var(--brand-line);
+    --ring: var(--brand-navy);
+    --radius: 0.375rem;
 
-    --primary: 0 84% 50%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 10%;
-
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-
-    --accent: 0 84% 50%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 84% 50%;
-
-    /* QuickKlar Brand Colors */
-    --brand-red: 0 84% 50%;
-    --brand-red-dark: 0 84% 40%;
-    --brand-black: 0 0% 10%;
-    --brand-white: 0 0% 100%;
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-red)), hsl(var(--brand-red-dark)));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-    
-    /* Hero button specific gradient for high contrast */
-    --gradient-hero-button: linear-gradient(135deg, hsl(var(--brand-red) / 0.9), hsl(var(--brand-red-dark) / 0.9));
-    
-    /* Shadows */
-    --shadow-elegant: 0 10px 30px -10px hsl(var(--brand-red) / 0.3);
-    --shadow-card: 0 4px 12px -4px hsl(var(--brand-black) / 0.1);
-    
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: var(--brand-navy);
+    --sidebar-primary: var(--brand-navy);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--brand-fog);
+    --sidebar-accent-foreground: var(--brand-navy);
+    --sidebar-border: var(--brand-line);
+    --sidebar-ring: var(--brand-navy);
   }
 
   .dark {
@@ -158,7 +138,7 @@ All colors MUST be HSL.
   }
   
   .blog-content a {
-    @apply text-primary underline hover:text-brand-red-dark;
+    @apply text-primary underline hover:text-brand-navy;
   }
 
   /* Line clamp utility */
@@ -167,5 +147,75 @@ All colors MUST be HSL.
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--brand-orange));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .qk-display {
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .qk-wrap {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .qk-h2 {
+    @apply qk-display text-[1.75rem] sm:text-4xl;
+  }
+
+  .qk-btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-center font-semibold transition-colors;
+  }
+
+  .qk-btn-action {
+    @apply qk-btn bg-brand-orange text-brand-navy hover:bg-[#ff7443];
+  }
+
+  .qk-btn-line {
+    @apply qk-btn border-2 border-current hover:bg-brand-navy hover:text-white;
+  }
+
+  .qk-field {
+    @apply h-12 w-full rounded-md border border-[#8793a5] bg-white px-3 text-base text-brand-navy;
+  }
+
+  .qk-range {
+    @apply h-11 w-full cursor-pointer accent-brand-navy;
+  }
+
+  .qk-cargo {
+    transform-box: fill-box;
+    transition: opacity 0.2s ease-out, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .qk-cargo[data-loaded="false"] {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .qk-cargo {
+    transition: none;
   }
 }
