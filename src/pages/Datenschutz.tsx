@@ -83,9 +83,9 @@ export default function Datenschutz() {
               <div className="bg-gray-50 p-4 rounded border">
                 <p className="text-brand-navy">
                   QuickKlar Easy Move & Clean<br />
-                  [Vollständiger Name]<br />
-                  [Straße und Hausnummer]<br />
-                  [PLZ und Ort]<br />
+                  Yassine Sbai<br />
+                  Steinacker 4<br />
+                  59174 Kamen<br />
                   <br />
                   Telefon: +49 176 8077 4054<br />
                   E-Mail: kontakt@quickklar.de

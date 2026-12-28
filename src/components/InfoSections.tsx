@@ -34,10 +34,14 @@ const INCLUDED = ["Träger und Transporter", "Be- und Entladen", "Alle Kilometer
 const EXTRA = ["Kartons und Einpacken", "Halteverbotszone", "Reinigung und Renovierung", "Farben, Chemikalien und andere Gefahrstoffe"];
 
 const FAQ = [
+  { q: "In welchen Orten sind Sie unterwegs?", a: "In Dortmund und Umgebung: Bochum, Hagen, Herne, Lünen, Unna und Witten, außerdem Essen, Gelsenkirchen und Hamm. Umzüge bis 100 km rechnet der Rechner direkt, weitere Strecken auf Anfrage." },
+  { q: "Was kostet ein Umzug in Dortmund?", a: `Zum Beispiel ${euro(move({ from: { ...GROUND, floor: 2 } }))} für 2 Zimmer über 10 km aus der 2. Etage ohne Aufzug. Ihren eigenen Preis rechnet der Rechner oben in einer Minute aus.` },
+  { q: "Was kostet eine Entrümpelung in Dortmund?", a: `Ein kleiner Kellerraum mit ca. 5 m³ kostet ${euro(junk({}))}, ein paar Möbelstücke ${euro(junk({ eighths: 1 }))}. Die Entsorgung ist im Preis enthalten.` },
   { q: "Ist der Preis aus dem Rechner verbindlich?", a: "Er gilt für genau die Angaben, die Sie machen. Verbindlich wird er, sobald wir Fotos gesehen oder kurz vor Ort geschaut haben. Dann bekommen Sie den Festpreis, bevor Sie zusagen." },
   { q: "Wie schnell können Sie kommen?", a: "Oft noch am selben Tag, je nach Auslastung. Wählen Sie im Rechner Express, wenn es eilt." },
   { q: "Arbeiten Sie auch am Wochenende?", a: "Ja, samstags regulär und in eiligen Fällen auch sonntags. Der Aufpreis ist im Rechner schon drin, wenn Sie Wochenende ankreuzen." },
   { q: "Nehmen Sie Elektrogeräte mit?", a: "Ja, vom Kühlschrank bis zur Waschmaschine. Kreuzen Sie es im Rechner an, damit der Preis stimmt." },
+  { q: "Sprechen Sie Englisch?", a: "Ja, wir beraten Sie auch auf Englisch, am einfachsten per WhatsApp." },
   { q: "Was nehmen Sie nicht mit?", a: "Gefahrstoffe und Sondermüll, zum Beispiel Lacke, Chemikalien oder Asbest. Persönliche Dokumente legen Sie bitte vorher zur Seite." },
 ];
 

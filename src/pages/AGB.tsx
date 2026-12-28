@@ -140,7 +140,7 @@ export default function AGB() {
                 <strong>9.1</strong> Es gilt das Recht der Bundesrepublik Deutschland.
               </p>
               <p className="text-brand-navy mb-4">
-                <strong>9.2</strong> Erfüllungsort und Gerichtsstand ist [Ort einfügen].
+                <strong>9.2</strong> Erfüllungsort ist Kamen. Gerichtsstand ist, soweit gesetzlich zulässig, Kamen.
               </p>
               <p className="text-brand-navy">
                 <strong>9.3</strong> Sollten einzelne Bestimmungen dieser AGB unwirksam sein, 

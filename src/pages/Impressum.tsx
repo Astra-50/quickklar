@@ -32,9 +32,9 @@ export default function Impressum() {
               <div className="space-y-2">
                 <p className="text-brand-navy">
                   <strong>QuickKlar Easy Move & Clean</strong><br />
-                  [Vollständiger Name des Inhabers]<br />
-                  [Straße und Hausnummer]<br />
-                  [PLZ und Ort]<br />
+                  Inhaber: Yassine Sbai<br />
+                  Steinacker 4<br />
+                  59174 Kamen<br />
                   Deutschland
                 </p>
               </div>
@@ -52,19 +52,17 @@ export default function Impressum() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-semibold text-brand-navy mb-4">Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+              <h2 className="text-2xl font-semibold text-brand-navy mb-4">Tätigkeit</h2>
               <p className="text-brand-navy">
-                Entsorgungsdienstleistungen und Umzugsservice<br />
-                Zuständige Kammer: [Falls erforderlich]<br />
-                Verliehen in: Deutschland
+                Umzüge und Entrümpelungen
               </p>
             </div>
 
             <div>
               <h2 className="text-2xl font-semibold text-brand-navy mb-4">Redaktionell verantwortlich</h2>
               <p className="text-brand-navy">
-                [Name des Verantwortlichen]<br />
-                [Adresse]
+                Yassine Sbai<br />
+                Steinacker 4, 59174 Kamen
               </p>
             </div>
 
@@ -76,13 +74,6 @@ export default function Impressum() {
               </p>
             </div>
 
-            <div className="bg-brand-fog rounded-lg p-4">
-              <h3 className="text-lg font-semibold text-brand-navy mb-2">Hinweis</h3>
-              <p className="text-brand-navy text-sm">
-                Dieses Impressum ist ein Muster und muss mit den tatsächlichen Geschäftsdaten vervollständigt werden. 
-                Bitte konsultieren Sie einen Rechtsanwalt für die finale Version.
-              </p>
-            </div>
           </div>
         </div>
       </div>

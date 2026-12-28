@@ -50,115 +50,354 @@
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebSite",
+      "@id": "https://quickklar.de/#website",
+      "url": "https://quickklar.de/",
+      "name": "QuickKlar",
+      "inLanguage": "de-DE",
+      "publisher": {
+        "@id": "https://quickklar.de/#business"
+      }
+    },
+    {
+      "@type": [
+        "LocalBusiness",
+        "MovingCompany"
+      ],
+      "@id": "https://quickklar.de/#business",
+      "name": "QuickKlar",
+      "legalName": "QuickKlar Easy Move & Clean",
+      "founder": {
+        "@type": "Person",
+        "name": "Yassine Sbai"
+      },
+      "description": "Umzug und Entrümpelung in Dortmund und Umgebung. Preis online ausrechnen, Festpreis vor dem Start.",
+      "url": "https://quickklar.de/",
+      "image": "https://quickklar.de/og-image.png",
+      "logo": "https://quickklar.de/apple-touch-icon.png",
+      "telephone": "+49 176 8077 4054",
+      "email": "kontakt@quickklar.de",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Steinacker 4",
+        "postalCode": "59174",
+        "addressLocality": "Kamen",
+        "addressRegion": "Nordrhein-Westfalen",
+        "addressCountry": "DE"
+      },
+      "areaServed": [
         {
-          "@type": "Organization",
-          "@id": "https://quickklar.de/#organization",
-          "name": "QuickKlar",
-          "url": "https://quickklar.de/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://quickklar.de/og-image.png"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+49 176 8077 4054",
-            "contactType": "customer service",
-            "availableLanguage": ["German", "English"]
-          },
-          "sameAs": [
-            "https://wa.me/4917680774054"
-          ]
+          "@type": "City",
+          "name": "Dortmund"
         },
         {
-          "@type": "LocalBusiness",
-          "@id": "https://quickklar.de/#localbusiness",
-          "name": "QuickKlar",
-          "image": "https://quickklar.de/og-image.png",
-          "description": "Umzug oder Entrümpelung in Dortmund und Umgebung: Preis online in einer Minute ausrechnen, vor dem Start als Festpreis bestätigt. Anfrage per Formular oder WhatsApp.",
-          "url": "https://quickklar.de/",
-          "telephone": "+49 176 8077 4054",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Dortmund",
-            "addressRegion": "Nordrhein-Westfalen",
-            "addressCountry": "DE"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 51.5136,
-            "longitude": 7.4653
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              "opens": "07:00",
-              "closes": "19:00"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": "Saturday",
-              "opens": "08:00",
-              "closes": "16:00"
-            }
+          "@type": "City",
+          "name": "Bochum"
+        },
+        {
+          "@type": "City",
+          "name": "Hagen"
+        },
+        {
+          "@type": "City",
+          "name": "Herne"
+        },
+        {
+          "@type": "City",
+          "name": "Lünen"
+        },
+        {
+          "@type": "City",
+          "name": "Unna"
+        },
+        {
+          "@type": "City",
+          "name": "Witten"
+        },
+        {
+          "@type": "City",
+          "name": "Essen"
+        },
+        {
+          "@type": "City",
+          "name": "Gelsenkirchen"
+        },
+        {
+          "@type": "City",
+          "name": "Hamm"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
           ],
-          "priceRange": "€€",
-          "currenciesAccepted": "EUR",
-          "paymentAccepted": "Cash, Bank Transfer",
-          "areaServed": {
-            "@type": "City",
-            "name": "Dortmund"
-          }
+          "opens": "07:00",
+          "closes": "19:00"
         },
         {
-          "@type": "Service",
-          "@id": "https://quickklar.de/#services",
-          "name": "Entrümpelung und Umzugshilfe",
-          "provider": {
-            "@id": "https://quickklar.de/#organization"
-          },
-          "serviceType": ["Entrümpelung", "Umzugshilfe", "Haushaltsauflösung", "Sperrmüll", "Wohnungsräumung"],
-          "areaServed": {
-            "@type": "City",
-            "name": "Dortmund"
-          },
-          "audience": {
-            "@type": "Audience",
-            "name": "Studenten, Expats, Vermieter"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://quickklar.de/#website",
-          "url": "https://quickklar.de/",
-          "name": "QuickKlar",
-          "description": "Professionelle Entrümpelung und Umzugshilfe in Dortmund",
-          "publisher": {
-            "@id": "https://quickklar.de/#organization"
-          },
-          "inLanguage": "de-DE"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://quickklar.de/#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://quickklar.de/"
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "currenciesAccepted": "EUR",
+      "knowsLanguage": [
+        "de",
+        "en"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://quickklar.de/#umzug"
             }
-          ]
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://quickklar.de/#entruempelung"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://quickklar.de/#umzug",
+      "name": "Umzug",
+      "serviceType": "Umzug",
+      "description": "Vom WG-Zimmer bis zum Haus. Träger laden, fahren und stellen alles am neuen Ort ab. Träger, Transporter, Be- und Entladen sowie alle Kilometer sind im Preis enthalten.",
+      "provider": {
+        "@id": "https://quickklar.de/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Dortmund"
+        },
+        {
+          "@type": "City",
+          "name": "Bochum"
+        },
+        {
+          "@type": "City",
+          "name": "Hagen"
+        },
+        {
+          "@type": "City",
+          "name": "Herne"
+        },
+        {
+          "@type": "City",
+          "name": "Lünen"
+        },
+        {
+          "@type": "City",
+          "name": "Unna"
+        },
+        {
+          "@type": "City",
+          "name": "Witten"
+        },
+        {
+          "@type": "City",
+          "name": "Essen"
+        },
+        {
+          "@type": "City",
+          "name": "Gelsenkirchen"
+        },
+        {
+          "@type": "City",
+          "name": "Hamm"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "price": "875",
+        "description": "Beispiel: 2 Zimmer, 10 km, aus der 2. Etage ohne Aufzug, Standard-Termin"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://quickklar.de/#entruempelung",
+      "name": "Entrümpelung",
+      "serviceType": "Entrümpelung",
+      "description": "Keller, Wohnung, Büro oder Garten. Raustragen, Aufladen und fachgerechte Entsorgung, die Entsorgung ist im Preis enthalten.",
+      "provider": {
+        "@id": "https://quickklar.de/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Dortmund"
+        },
+        {
+          "@type": "City",
+          "name": "Bochum"
+        },
+        {
+          "@type": "City",
+          "name": "Hagen"
+        },
+        {
+          "@type": "City",
+          "name": "Herne"
+        },
+        {
+          "@type": "City",
+          "name": "Lünen"
+        },
+        {
+          "@type": "City",
+          "name": "Unna"
+        },
+        {
+          "@type": "City",
+          "name": "Witten"
+        },
+        {
+          "@type": "City",
+          "name": "Essen"
+        },
+        {
+          "@type": "City",
+          "name": "Gelsenkirchen"
+        },
+        {
+          "@type": "City",
+          "name": "Hamm"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "price": "680",
+        "description": "Beispiel: kleiner Kellerraum, ca. 5 m³, in Dortmund, Standard-Termin"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://quickklar.de/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "In welchen Orten sind Sie unterwegs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Dortmund und Umgebung: Bochum, Hagen, Herne, Lünen, Unna und Witten, außerdem Essen, Gelsenkirchen und Hamm. Umzüge bis 100 km rechnet der Rechner direkt, weitere Strecken auf Anfrage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet ein Umzug in Dortmund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zum Beispiel 875 € für 2 Zimmer über 10 km aus der 2. Etage ohne Aufzug. Ihren eigenen Preis rechnet der Rechner oben in einer Minute aus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet eine Entrümpelung in Dortmund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein kleiner Kellerraum mit ca. 5 m³ kostet 680 €, ein paar Möbelstücke 480 €. Die Entsorgung ist im Preis enthalten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist der Preis aus dem Rechner verbindlich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er gilt für genau die Angaben, die Sie machen. Verbindlich wird er, sobald wir Fotos gesehen oder kurz vor Ort geschaut haben. Dann bekommen Sie den Festpreis, bevor Sie zusagen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie schnell können Sie kommen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oft noch am selben Tag, je nach Auslastung. Wählen Sie im Rechner Express, wenn es eilt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Arbeiten Sie auch am Wochenende?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, samstags regulär und in eiligen Fällen auch sonntags. Der Aufpreis ist im Rechner schon drin, wenn Sie Wochenende ankreuzen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nehmen Sie Elektrogeräte mit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, vom Kühlschrank bis zur Waschmaschine. Kreuzen Sie es im Rechner an, damit der Preis stimmt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sprechen Sie Englisch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, wir beraten Sie auch auf Englisch, am einfachsten per WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was nehmen Sie nicht mit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gefahrstoffe und Sondermüll, zum Beispiel Lacke, Chemikalien oder Asbest. Persönliche Dokumente legen Sie bitte vorher zur Seite."
+          }
         }
       ]
     }
+  ]
+}
     </script>
   </head>
 
   <body>
+    <noscript>
+      <main>
+        <h1>QuickKlar: Umzug und Entrümpelung in Dortmund und Umgebung</h1>
+        <p>Preis online ausrechnen, vor dem Start als Festpreis bestätigt. Anfrage per Telefon oder WhatsApp: <a href="tel:+4917680774054">+49 176 8077 4054</a>, E-Mail: kontakt@quickklar.de.</p>
+        <h2>Leistungen</h2>
+        <p>Umzug: vom WG-Zimmer bis zum Haus. Entrümpelung: Keller, Wohnung, Büro oder Garten, mit fachgerechter Entsorgung.</p>
+        <h2>Einsatzgebiet</h2>
+        <p>Dortmund, Bochum, Hagen, Herne, Lünen, Unna, Witten, Essen, Gelsenkirchen und Hamm.</p>
+        <h2>Häufige Fragen</h2>
+        <dl>
+        <dt>In welchen Orten sind Sie unterwegs?</dt><dd>In Dortmund und Umgebung: Bochum, Hagen, Herne, Lünen, Unna und Witten, außerdem Essen, Gelsenkirchen und Hamm. Umzüge bis 100 km rechnet der Rechner direkt, weitere Strecken auf Anfrage.</dd>
+        <dt>Was kostet ein Umzug in Dortmund?</dt><dd>Zum Beispiel 875 € für 2 Zimmer über 10 km aus der 2. Etage ohne Aufzug. Ihren eigenen Preis rechnet der Rechner oben in einer Minute aus.</dd>
+        <dt>Was kostet eine Entrümpelung in Dortmund?</dt><dd>Ein kleiner Kellerraum mit ca. 5 m³ kostet 680 €, ein paar Möbelstücke 480 €. Die Entsorgung ist im Preis enthalten.</dd>
+        <dt>Ist der Preis aus dem Rechner verbindlich?</dt><dd>Er gilt für genau die Angaben, die Sie machen. Verbindlich wird er, sobald wir Fotos gesehen oder kurz vor Ort geschaut haben. Dann bekommen Sie den Festpreis, bevor Sie zusagen.</dd>
+        <dt>Wie schnell können Sie kommen?</dt><dd>Oft noch am selben Tag, je nach Auslastung. Wählen Sie im Rechner Express, wenn es eilt.</dd>
+        <dt>Arbeiten Sie auch am Wochenende?</dt><dd>Ja, samstags regulär und in eiligen Fällen auch sonntags. Der Aufpreis ist im Rechner schon drin, wenn Sie Wochenende ankreuzen.</dd>
+        <dt>Nehmen Sie Elektrogeräte mit?</dt><dd>Ja, vom Kühlschrank bis zur Waschmaschine. Kreuzen Sie es im Rechner an, damit der Preis stimmt.</dd>
+        <dt>Sprechen Sie Englisch?</dt><dd>Ja, wir beraten Sie auch auf Englisch, am einfachsten per WhatsApp.</dd>
+        <dt>Was nehmen Sie nicht mit?</dt><dd>Gefahrstoffe und Sondermüll, zum Beispiel Lacke, Chemikalien oder Asbest. Persönliche Dokumente legen Sie bitte vorher zur Seite.</dd>
+        </dl>
+        <p>Erreichbar Montag bis Freitag 7 bis 19 Uhr, Samstag 8 bis 16 Uhr. Anbieter: QuickKlar Easy Move &amp; Clean, Inhaber Yassine Sbai, Steinacker 4, 59174 Kamen. <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/agb">AGB</a></p>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
